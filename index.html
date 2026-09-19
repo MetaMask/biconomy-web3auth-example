@@ -62,7 +62,9 @@
         $('#sign-tx').hide()
 
         const clientId =
-          'BBP_6GOu3EJGGws9yd8wY_xFT0jZIWmiLMpqrEMx36jlM61K9XRnNLnnvEtGpF-RhXJDGMJjL-I-wTi13RcBBOo' // get your clientId from https://dashboard.web3auth.io
+          // Load the client id at runtime from localStorage instead of
+          // hardcoding a live secret in the example source.
+          localStorage.getItem('WEB3AUTH_CLIENT_ID') || 'YOUR_WEB3AUTH_CLIENT_ID' // get your clientId from https://dashboard.web3Auth.io
 
         web3auth = new window.Web3auth.Web3Auth({
           clientId,
@@ -83,7 +85,8 @@
           // Import Biconomy
           // let Biconomy = window.Biconomy.default
           const biconomy = new Biconomy(web3auth.provider, {
-            apiKey: 'NuSSxYDAx.3de630c2-75c8-4d87-a684-8a66bd1b7117',
+                        // Do not embed a live API key in the example; read it at runtime.
+            apiKey: localStorage.getItem('BICONOMY_API_KEY') || 'YOUR_BICONOMY_API_KEY',
             debug: true,
             contractAddresses: ['0x3888b4606f9f12ee2e92f04bb0398172bb91765d'],
           })
